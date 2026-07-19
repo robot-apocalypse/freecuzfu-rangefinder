@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="rangefinder">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    :root {
+      --accent: #38bdf8;
+    }
+  </style>
+  <title>Rangefinder — FreeCuzFU</title>
+</head>
+<body>
+
+  <a href="https://freecuzfu.com" class="back-link">← FreeCuzFU</a>
+  <button id="install-btn" aria-label="Install app" hidden>↓ Install</button>
+
+  <!-- TOOL UI -->
+
+  <div id="permission-gate" class="gate">
+    <h1>Rangefinder</h1>
+    <p>Aim your camera at the base of a wall. Using your phone's tilt angle and its height off the floor, this estimates the distance to whatever's in the crosshair.</p>
+    <button id="enable-btn">Enable Camera &amp; Motion</button>
+    <p id="gate-error" class="error" hidden></p>
+  </div>
+
+  <div id="main" hidden>
+    <video id="camera" autoplay playsinline muted></video>
+
+    <div class="crosshair" aria-hidden="true"></div>
+
+    <div class="top-bar">
+      <label class="height-field">
+        <span id="height-unit-label">Height (cm)</span>
+        <input id="height-input" type="number" inputmode="decimal" min="1" step="0.5">
+      </label>
+      <button id="unit-toggle" class="chip" type="button">m</button>
+      <button id="calibrate-btn" class="chip" type="button">Calibrate</button>
+      <button id="ar-btn" class="chip" type="button" hidden>AR Mode</button>
+    </div>
+
+    <div class="readout">
+      <div id="distance-value" class="distance">—</div>
+      <div id="angle-value" class="angle">angle: —</div>
+      <div id="calib-status" class="calib-status">Not calibrated — hold phone level and tap Calibrate</div>
+    </div>
+
+    <div class="bottom-bar">
+      <button id="log-btn" class="log-btn" type="button" disabled>+ Log reading</button>
+    </div>
+
+    <div id="log-panel" class="log-panel" hidden>
+      <div class="log-header">
+        <span>Readings</span>
+        <button id="clear-log-btn" class="chip" type="button">Clear</button>
+      </div>
+      <ul id="log-list"></ul>
+    </div>
+  </div>
+
+  <div id="ar-overlay" class="ar-overlay" hidden>
+    <div class="crosshair" aria-hidden="true"></div>
+
+    <div class="ar-status-bar">
+      <span id="ar-status">Tap to place the first point</span>
+      <span id="ar-distance" class="ar-distance" hidden>—</span>
+    </div>
+    <div class="ar-controls">
+      <button id="ar-unit-btn" class="chip" type="button">m</button>
+      <button id="ar-reset-btn" class="chip" type="button">Reset</button>
+      <button id="ar-exit-btn" class="chip" type="button">Exit AR</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script src="/ar.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
